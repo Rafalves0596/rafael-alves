@@ -27,7 +27,9 @@ public class Pessoa {
     }
 
     public void setData_nascimentos(LocalDate data_nascimento) {
-        if(data_nascimento == null || data_nascimento.isAfter(LocalDate.now()))
+        if(data_nascimento == null || data_nascimento.isAfter(LocalDate.now())){
+            throw new IllegalArgumentException("Data de nascimento incorreta.");
+        }
         this.data_nascimento = data_nascimento;
     }
 
